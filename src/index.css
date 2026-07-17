@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* ================= F1 SIM custom ================= */
+
+html, body, #root { height: 100%; margin: 0; background: #0b0d10; overflow: hidden; }
+body { font-family: 'Rajdhani', system-ui, sans-serif; }
+.font-display { font-family: 'Orbitron', monospace; }
+
+.hud-panel {
+  background: linear-gradient(160deg, rgba(12,14,18,0.88), rgba(12,14,18,0.72));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+}
+.hud-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; letter-spacing: 0.22em; color: #9aa3ad;
+  text-transform: uppercase;
+}
+.scroll-slim::-webkit-scrollbar { width: 5px; }
+.scroll-slim::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
+.scroll-slim::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes pulse-red { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse { animation: pulse-red 1.1s infinite; }
+
+@keyframes slide-in { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.msg-in { animation: slide-in 0.25s ease-out; }
+
+.car-label {
+  position: absolute; transform: translate(-50%, -100%);
+  pointer-events: none; text-align: center;
+  transition: opacity 0.2s;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+.car-label .l1 { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 13px; color: #fff; letter-spacing: 0.05em; }
+.car-label .l2 { font-family: 'Rajdhani'; font-weight: 600; font-size: 11px; color: #cfd6dd; letter-spacing: 0.08em; }
+
+.halo-overlay::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(8,9,11,0.95) 30%, rgba(8,9,11,0.95) 70%, transparent);
+  pointer-events: none;
+}
+.halo-overlay::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(5,6,8,0.85) 100%);
+  pointer-events: none;
+}
+
+.stat-slider { -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px; background: #2a2f36; outline: none; }
+.stat-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: #e10600; cursor: pointer; border: 2px solid #fff2;
+}
+
+.setup-card { transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.setup-card:hover { transform: translateY(-2px); }
+.setup-card.selected { border-color: #e10600 !important; box-shadow: 0 0 0 1px #e10600, 0 8px 30px rgba(225,6,0,0.25); }
+
+.cam-btn { transition: all 0.12s; }
+.cam-btn.active { background: #e10600; color: white; border-color: #e10600; }
+
+.rpm-bar { transition: width 0.05s linear; }
+
+@keyframes flag-wave { 0%,100% { transform: rotate(-4deg);} 50% { transform: rotate(4deg);} }
