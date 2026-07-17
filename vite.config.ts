@@ -1,11 +1,10 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
-import { inspectAttr } from 'kimi-plugin-inspect-react'
+import { inspectAttr } from "kimi-plugin-inspect-react"
 
-// https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  base: "/f1-race-simulator/",
   plugins: [inspectAttr(), react()],
   server: {
     port: 3000,

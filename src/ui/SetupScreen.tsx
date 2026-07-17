@@ -15,7 +15,7 @@ const LAPS_OPTIONS = [3, 5, 8, 10, 12, 14, 20];
 
 export default function SetupScreen({ roster, setRoster, onStart }: Props) {
   const [track, setTrack] = useState<TrackDef>(TRACKS[0]);
-  const [randomSeed, setRandomSeed] = useState(0);
+  const [randomSeed] = useState(0);
   const [weather, setWeather] = useState<WeatherType>('sunny');
   const [laps, setLaps] = useState(8);
   const [timeScale, setTimeScale] = useState(8);
